@@ -47,3 +47,7 @@ Copy-Item dist/CorrectLang.exe dist/CorrectLang-Setup.exe
 ## พจนานุกรม
 
 ดูที่มาและเงื่อนไขใน [NOTICE.md](src/CorrectLang.Core/Data/NOTICE.md)
+
+## สัญญาอนุญาต
+
+โค้ดใช้สัญญาอนุญาต [MIT](LICENSE) ส่วนพจนานุกรมใน `src/CorrectLang.Core/Data` ใช้เงื่อนไขของแต่ละแหล่งตาม `NOTICE.md`
