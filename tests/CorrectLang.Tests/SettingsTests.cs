@@ -17,9 +17,19 @@ public sealed class SettingsTests : IDisposable
     {
         var s = AppSettings.Load(SettingsFile);
         Assert.True(s.LearnNewWords && s.ShowNotifications && s.NotifyNewWord);
-        Assert.False(s.NotifyAutoFix || s.NotifyManualFix);
+        Assert.False(s.NotifyAutoFix || s.NotifyManualFix || s.ConvertInTerminal);
         Assert.Equal(Hotkey.DefaultTyped, s.TypedHotkey);
         Assert.Equal(Hotkey.DefaultSelection, s.SelectionHotkey);
+    }
+
+    [Fact]
+    public void TerminalOptionLiftsOnlyTerminalExclusions()
+    {
+        var s = new AppSettings();
+        Assert.True(s.Excludes("windowsterminal") && s.Excludes("cmd") && s.Excludes("KeePass"));
+        s.ConvertInTerminal = true;
+        Assert.False(s.Excludes("windowsterminal") || s.Excludes("cmd"));
+        Assert.True(s.Excludes("KeePass") && s.Excludes("mstsc"));
     }
 
     [Fact]

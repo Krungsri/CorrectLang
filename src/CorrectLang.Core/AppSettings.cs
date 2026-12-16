@@ -6,6 +6,8 @@ public sealed record AppSettings
 {
     public bool AutoConvert { get; set; } = true;
     public bool ConvertWhileTyping { get; set; } = true;
+    /// <summary>แปลงในเทอร์มินัลทุกแบบด้วย เช่นตอนคุยกับ AI agent</summary>
+    public bool ConvertInTerminal { get; set; }
     public bool LearnNewWords { get; set; } = true;
     public bool ShowNotifications { get; set; } = true;
     public bool NotifyAutoFix { get; set; }
@@ -25,6 +27,14 @@ public sealed record AppSettings
         "wezterm-gui", "alacritty", "mstsc", "msrdc", "vmconnect", "TeamViewer", "AnyDesk",
         "KeePass", "KeePassXC", "1Password", "Bitwarden",
     ];
+
+    private static readonly string[] TerminalProcesses =
+        ["WindowsTerminal", "OpenConsole", "conhost", "cmd", "powershell", "pwsh", "mintty", "putty", "wezterm-gui", "alacritty"];
+
+    /// <summary>โปรแกรมนี้ห้ามแปลงอัตโนมัติหรือไม่ เมื่อเปิด <see cref="ConvertInTerminal"/> จะไม่นับเทอร์มินัลในรายการยกเว้น</summary>
+    public bool Excludes(string process) =>
+        ExcludedProcesses.Contains(process, StringComparer.OrdinalIgnoreCase)
+        && !(ConvertInTerminal && TerminalProcesses.Contains(process, StringComparer.OrdinalIgnoreCase));
 
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
 

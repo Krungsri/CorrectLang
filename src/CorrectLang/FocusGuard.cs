@@ -15,11 +15,11 @@ internal sealed class FocusGuard : IDisposable
     private bool _excludedWindow;
     private bool _querying;
 
-    private readonly Func<IEnumerable<string>> _excludedProcesses;
+    private readonly Func<AppSettings> _settings;
 
-    public FocusGuard(Func<IEnumerable<string>> excludedProcesses)
+    public FocusGuard(Func<AppSettings> settings)
     {
-        _excludedProcesses = excludedProcesses;
+        _settings = settings;
         // focus ย้ายได้โดยไม่มีปุ่มหรือคลิกที่เราเห็น จึงตรวจซ้ำเป็นระยะ
         _timer.Tick += (_, _) => Refresh();
         _timer.Start();
@@ -31,7 +31,7 @@ internal sealed class FocusGuard : IDisposable
     /// <summary>โปรแกรมล่าสุดที่ผู้ใช้อยู่ ไม่นับแอปนี้กับแถบงาน ใช้กับเมนู "ยกเว้นโปรแกรมนี้"</summary>
     public string LastApp { get; private set; } = "";
 
-    public bool Excluded => _excludedWindow || _terminal || _password || Native.FocusedIsWin32Password();
+    public bool Excluded => _excludedWindow || _terminal && !_settings().ConvertInTerminal || _password || Native.FocusedIsWin32Password();
 
     /// <summary>ตรวจใหม่แบบไม่บล็อก hook เพราะ UI Automation อาจตอบช้า</summary>
     public async void Refresh()
@@ -45,9 +45,9 @@ internal sealed class FocusGuard : IDisposable
             if (process.Length > 0 && !process.Equals(OwnProcess, StringComparison.OrdinalIgnoreCase) && !Native.ForegroundIsShell())
                 LastApp = process;
             // ไม่แปลงในหน้าตั้งค่าของตัวเอง ไม่อย่างนั้นจะพิมพ์คำที่อยากเพิ่มไม่ได้
-            _excludedWindow = Native.ForegroundIsConsole() || Native.FullScreenGameRunning()
+            _excludedWindow = Native.ForegroundIsConsole() && !_settings().ConvertInTerminal || Native.FullScreenGameRunning()
                 || process.Equals(OwnProcess, StringComparison.OrdinalIgnoreCase)
-                || _excludedProcesses().Contains(process, StringComparer.OrdinalIgnoreCase);
+                || _settings().Excludes(process);
             (_password, _terminal) = await Task.Run(() => InspectFocus(process));
         }
         finally

@@ -48,7 +48,7 @@ internal sealed class KeyboardEngine : IDisposable
         _detector = detector;
         _learned = learned;
         Settings = settings;
-        _guard = new FocusGuard(() => Settings.ExcludedProcesses);
+        _guard = new FocusGuard(() => Settings);
         _learnDelay.Tick += (_, _) =>
         {
             _learnDelay.Stop();
