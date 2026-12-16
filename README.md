@@ -5,6 +5,8 @@
 
 *A Windows tray app that fixes text typed with the wrong keyboard layout (Thai Kedmanee and US QWERTY).*
 
+![แอปแปลง ฉสฟีกำ เป็น Claude และ l;ylfu เป็น สวัสดี ระหว่างพิมพ์](docs/screenshots/demo.gif)
+
 **[ดาวน์โหลดรุ่นล่าสุด](https://github.com/Krungsri/CorrectLang/releases/latest)**
 
 ## ภาพหน้าจอ
