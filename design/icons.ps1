@@ -1,4 +1,4 @@
-﻿# วาดตัวเลือกไอคอนและภาพตัวอย่าง: powershell -ExecutionPolicy Bypass -File design\icons.ps1
+﻿# สร้างไอคอนของแอป: powershell -ExecutionPolicy Bypass -File design\icons.ps1
 Add-Type -AssemblyName System.Drawing
 $out = $PSScriptRoot
 
@@ -26,61 +26,14 @@ function Glyph($g, $text, $size, $cx, $cy, $hex) {
     $g.FillPath((Brush $hex), $p)
 }
 
-function Arrow($g, $x1, $x2, $y, $hex, $width) {
-    $dir = [Math]::Sign($x2 - $x1)
-    $head = $width * 1.6
-    $pen = New-Object Drawing.Pen (Color $hex), $width
-    $pen.StartCap = 'Round'
-    $g.DrawLine($pen, [single]$x1, [single]$y, [single]($x2 - $dir * $head * 0.6), [single]$y)
-    [Drawing.PointF[]]$tip = @(
-        (New-Object Drawing.PointF $x2, $y),
-        (New-Object Drawing.PointF ($x2 - $dir * $head), ($y - $head * 0.85)),
-        (New-Object Drawing.PointF ($x2 - $dir * $head), ($y + $head * 0.85)))
-    $g.FillPolygon((Brush $hex), $tip)
-}
-
-$designs = [ordered]@{
-    # A: การ์ดสองใบซ้อนกัน
-    A = {
-        param($g)
-        $g.FillPath((Brush '#2563EB'), (RoundRect 8 8 168 168 36))
-        Glyph $g 'ก' 150 80 88 '#FFFFFF'
-        $g.FillPath((Brush '#FFFFFF'), (RoundRect 90 90 158 158 36))
-        $g.FillPath((Brush '#F59E0B'), (RoundRect 100 100 148 148 30))
-        Glyph $g 'A' 130 174 174 '#FFFFFF'
-    }
-    # B: สี่เหลี่ยมแบ่งทแยง
-    B = {
-        param($g)
-        $shape = RoundRect 8 8 240 240 52
-        $g.FillPath((Brush '#0F766E'), $shape)
-        $g.SetClip($shape)
-        [Drawing.PointF[]]$half = @((New-Object Drawing.PointF 256, 0), (New-Object Drawing.PointF 256, 256), (New-Object Drawing.PointF 0, 256))
-        $g.FillPolygon((Brush '#F8FAFC'), $half)
-        $g.ResetClip()
-        Glyph $g 'ก' 140 86 86 '#FFFFFF'
-        Glyph $g 'A' 130 172 172 '#0F766E'
-    }
-    # C: ปุ่มคีย์บอร์ดมีลูกศรสลับ
-    C = {
-        param($g)
-        $g.FillPath((Brush '#111827'), (RoundRect 8 8 240 240 52))
-        $g.FillPath((Brush '#374151'), (RoundRect 34 30 188 188 30))
-        Arrow $g 62 196 92 '#34D399' 24
-        Arrow $g 194 60 156 '#60A5FA' 24
-    }
-    # D: ก กับ A และลูกศรสลับ
-    D = {
-        param($g)
-        $g.FillPath((Brush '#7C3AED'), (RoundRect 8 8 240 240 120))
-        Glyph $g 'ก' 100 90 90 '#FFFFFF'
-        Glyph $g 'A' 96 168 172 '#FDE047'
-        $pen = New-Object Drawing.Pen (Color '#FFFFFF'), 14
-        $pen.StartCap = 'Round'
-        $pen.CustomEndCap = New-Object Drawing.Drawing2D.AdjustableArrowCap 3, 2.6
-        $g.DrawArc($pen, 52, 52, 152, 152, 290, 50)
-        $g.DrawArc($pen, 52, 52, 152, 152, 110, 50)
-    }
+# การ์ดสองใบซ้อนกัน
+$design = {
+    param($g)
+    $g.FillPath((Brush '#2563EB'), (RoundRect 8 8 168 168 36))
+    Glyph $g 'ก' 150 80 88 '#FFFFFF'
+    $g.FillPath((Brush '#FFFFFF'), (RoundRect 90 90 158 158 36))
+    $g.FillPath((Brush '#F59E0B'), (RoundRect 100 100 148 148 30))
+    Glyph $g 'A' 130 174 174 '#FFFFFF'
 }
 
 function Render($draw, $size) {
@@ -98,32 +51,7 @@ function Render($draw, $size) {
     $small
 }
 
-$sheet = New-Object Drawing.Bitmap 1200, 520
-$s = [Drawing.Graphics]::FromImage($sheet)
-$s.SmoothingMode = 'AntiAlias'; $s.TextRenderingHint = 'AntiAliasGridFit'
-$s.Clear((Color '#FFFFFF'))
-$label = New-Object Drawing.Font 'Leelawadee UI', 20, ([Drawing.FontStyle]::Bold)
-$x = 0
-foreach ($name in $designs.Keys) {
-    $draw = $designs[$name]
-    (Render $draw 256).Save("$out\icon-$name.png")
-    $s.DrawString("แบบ $name", $label, (Brush '#111827'), ($x + 100), 16)
-    $s.DrawImage((Render $draw 256), $x + 22, 70, 256, 256)
-    # แถบ taskbar สว่างและมืด ไอคอนแสดงขนาดจริง
-    $y = 355
-    foreach ($bar in '#EEF2F7', '#1F1F1F') {
-        $s.FillRectangle((Brush $bar), $x + 60, $y, 180, 60)
-        $s.DrawImageUnscaled((Render $draw 32), $x + 100, $y + 14)
-        $s.DrawImageUnscaled((Render $draw 16), $x + 180, $y + 22)
-        $y += 72
-    }
-    $x += 300
-}
-$s.Dispose()
-$sheet.Save("$out\preview.png")
-"saved $out\preview.png"
-
-# ---- แบบ A ที่เลือกใช้: สร้างไฟล์ .ico ให้แอป ----
+# ---- สร้างไฟล์ .ico ----
 function Gray($source) {
     $result = New-Object Drawing.Bitmap $source.Width, $source.Height
     for ($y = 0; $y -lt $source.Height; $y++) {
@@ -154,7 +82,7 @@ function IconFrame($bmp) {
 function Save-Icon($path, [switch]$Disabled) {
     $sizes = 16, 20, 24, 32, 40, 48, 64, 128, 256
     $frames = foreach ($size in $sizes) {
-        $bmp = Render $designs['A'] $size
+        $bmp = Render $design $size
         if ($Disabled) { $bmp = Gray $bmp }
         , (IconFrame $bmp)
     }

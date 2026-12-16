@@ -107,7 +107,7 @@ Copy-Item dist/CorrectLang.exe dist/CorrectLang-Setup.exe
 | `src/CorrectLang.Core` | การแปลงแป้น การตัดสินใจ และคำที่จำไว้ |
 | `src/CorrectLang` | ดักแป้นพิมพ์ ถาดระบบ หน้าตั้งค่า และตัวติดตั้ง |
 | `tests/CorrectLang.Tests` | ชุดทดสอบ |
-| `design` | ไอคอนและแบบหน้าจอ |
+| `design` | สคริปต์สร้างไอคอนของแอป |
 
 ## พจนานุกรม
 
