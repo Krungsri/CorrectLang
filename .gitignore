@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+
+# ค่าเฉพาะเครื่อง
+*.user
+.vs/
+.claude/settings.local.json

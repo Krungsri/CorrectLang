@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>CorrectLang UI options</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 13px/1.5 "Segoe UI", "Leelawadee UI", sans-serif; background: #c9d1dc; color: #1b1b1b; padding: 24px; width: 1240px; }
+  h2 { font-size: 20px; margin-bottom: 10px; }
+  section { display: flex; gap: 28px; align-items: flex-end; margin-bottom: 28px; }
+  .win { background: #f3f3f3; border-radius: 9px; box-shadow: 0 8px 26px #0004; overflow: hidden; }
+  .bar { display: flex; justify-content: space-between; padding: 8px 14px; font-size: 12px; }
+  .menu { width: 270px; border-radius: 9px; box-shadow: 0 8px 26px #0004; background: #fbfbfb; padding: 5px; }
+  .mi { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 5px; }
+  .mi i { width: 16px; font-style: normal; text-align: center; }
+  .mi small { margin-left: auto; color: #777; font-size: 11px; }
+  .hover { background: #ececec; }
+  hr { border: 0; border-top: 1px solid #ddd; margin: 4px 6px; }
+  .sw { margin-left: auto; width: 38px; height: 20px; border-radius: 10px; background: #2563eb; position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 7px; background: #fff; top: 3px; right: 3px; }
+  .sw.off { background: #fff; border: 1px solid #888; }
+  .sw.off::after { background: #666; right: auto; left: 3px; top: 2px; }
+  .key { margin-left: auto; border: 1px solid #ccc; border-bottom-width: 2px; border-radius: 5px; padding: 1px 10px; background: #fff; color: #222; white-space: nowrap; }
+  .cb::before { content: "✓"; display: inline-block; width: 15px; height: 15px; margin-right: 7px; border-radius: 3px; background: #2563eb; color: #fff; font-size: 11px; line-height: 15px; text-align: center; }
+  .cb.off::before { content: ""; background: #fff; border: 1px solid #888; vertical-align: -2px; }
+  .logo { display: inline-block; position: relative; width: 34px; height: 34px; flex: none; }
+  .logo b { position: absolute; width: 23px; height: 23px; border-radius: 5px; color: #fff; text-align: center; line-height: 23px; font-size: 14px; }
+  .logo b:first-child { background: #2563eb; left: 0; top: 0; }
+  .logo b:last-child { background: #f59e0b; right: 0; bottom: 0; border: 1.5px solid #fff; line-height: 20px; }
+
+  /* A */
+  .a { width: 720px; height: 500px; display: flex; flex-direction: column; }
+  .a .body { display: flex; flex: 1; }
+  .a nav { width: 185px; padding: 8px; }
+  .a nav div { padding: 8px 12px; border-radius: 6px; margin-bottom: 3px; }
+  .a nav .on { background: #e6e6e6; box-shadow: inset 3px 0 #2563eb; font-weight: 600; }
+  .a main { flex: 1; padding: 4px 20px 12px; }
+  .a h3 { font-size: 20px; margin-bottom: 8px; }
+  .a h4 { font-size: 12px; margin: 10px 0 5px; }
+  .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 7px; padding: 8px 14px; margin-bottom: 4px; display: flex; align-items: center; gap: 12px; }
+  .card span { color: #6b6b6b; font-size: 11px; display: block; }
+  .ma { background: #f9f9f9; border: 1px solid #ddd; }
+
+  /* B */
+  .b { width: 430px; padding-bottom: 12px; }
+  .b .tabs { display: flex; gap: 2px; padding: 0 10px; }
+  .b .tabs div { padding: 5px 14px; border-radius: 6px 6px 0 0; }
+  .b .tabs .on { background: #fff; font-weight: 600; }
+  .b .page { background: #fff; margin: 0 10px; padding: 12px 14px; border: 1px solid #ddd; }
+  .b fieldset { border: 1px solid #ddd; border-radius: 6px; padding: 6px 12px 10px; margin-bottom: 10px; }
+  .b legend { padding: 0 5px; font-weight: 600; }
+  .row { display: flex; align-items: center; padding: 3px 0; }
+  .btns { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 10px 0; }
+  .btns div { border: 1px solid #ccc; background: #fff; border-radius: 5px; padding: 4px 24px; }
+  .btns .pri { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+  /* C */
+  .c { width: 470px; background: #fff; }
+  .c header { background: linear-gradient(120deg, #1e3a8a, #2563eb); color: #fff; padding: 14px 18px 18px; }
+  .c header .top { display: flex; align-items: center; gap: 12px; }
+  .c header h3 { font-size: 18px; }
+  .c header .sw { width: 52px; height: 26px; border-radius: 13px; background: #f59e0b; }
+  .c header .sw::after { width: 20px; height: 20px; border-radius: 10px; }
+  .c .chips { display: flex; gap: 6px; padding: 10px 18px 2px; }
+  .c .chips div { padding: 4px 14px; border-radius: 15px; background: #eef2f7; }
+  .c .chips .on { background: #1e3a8a; color: #fff; }
+  .c main { padding: 8px 18px 14px; }
+  .c .line { display: flex; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .keys { display: flex; gap: 10px; margin-top: 12px; }
+  .keys div { flex: 1; background: #fff7e6; border: 1px solid #f5d38a; border-radius: 9px; padding: 9px 12px; }
+  .keys b { display: block; font-size: 15px; }
+  .mc { background: #fff; padding: 0 0 5px; overflow: hidden; }
+  .mc .head { background: #1e3a8a; color: #fff; display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin-bottom: 5px; }
+  .mc .mi { margin: 0 5px; }
+  .mc .mi .sw { width: 38px; }
+</style>
+</head>
+<body>
+
+<h2>แนวทาง A · Windows 11</h2>
+<section>
+  <div class="win a">
+    <div class="bar"><span>ตั้งค่า CorrectLang</span><span>—&emsp;✕</span></div>
+    <div class="body">
+      <nav><div class="on">⚙&ensp;ทั่วไป</div><div>⌨&ensp;ปุ่มลัด</div><div>🔔&ensp;การแจ้งเตือน</div><div>📖&ensp;คำที่จำไว้</div><div>⛔&ensp;โปรแกรมยกเว้น</div></nav>
+      <main>
+        <h3>ทั่วไป</h3>
+        <h4>การแก้ไขอัตโนมัติ</h4>
+        <div class="card"><div>แปลงอัตโนมัติ<span>สลับภาษาให้เมื่อพิมพ์ผิดแป้น</span></div><i class="sw"></i></div>
+        <div class="card"><div>แปลงระหว่างพิมพ์<span>ไม่ต้องรอกด Space</span></div><i class="sw"></i></div>
+        <div class="card"><div>เรียนรู้คำใหม่<span>จำจากการกดสลับเอง</span></div><i class="sw"></i></div>
+        <h4>ระบบ</h4>
+        <div class="card"><div>เริ่มพร้อม Windows</div><i class="sw off"></i></div>
+        <div class="card"><div>รันแบบ Administrator</div><i class="sw off"></i></div>
+        <div class="card"><div>ภาษาที่ใช้แสดงผล</div><span class="key">ไทย ▾</span></div>
+      </main>
+    </div>
+  </div>
+  <div class="menu ma">
+    <div class="mi hover"><i>✓</i>เปิดใช้งาน</div>
+    <div class="mi"><i>✓</i>แปลงอัตโนมัติ</div>
+    <div class="mi"><i>✓</i>แปลงระหว่างพิมพ์</div>
+    <hr>
+    <div class="mi"><i>⚙</i>ตั้งค่า…</div>
+    <div class="mi"><i>⏻</i>ออก</div>
+  </div>
+</section>
+
+<h2>แนวทาง B · กะทัดรัด</h2>
+<section>
+  <div class="win b">
+    <div class="bar"><span>ตั้งค่า CorrectLang</span><span>✕</span></div>
+    <div class="tabs"><div class="on">ตั้งค่า</div><div>คำที่จำไว้</div><div>โปรแกรมยกเว้น</div></div>
+    <div class="page">
+      <fieldset><legend>โหมดแก้ไขอัตโนมัติ</legend>
+        <div class="row cb">แปลงอัตโนมัติ</div>
+        <div class="row cb" style="padding-left:22px">แปลงระหว่างพิมพ์</div>
+        <div class="row cb">เรียนรู้คำใหม่โดยอัตโนมัติ</div>
+        <div class="row cb">แสดงบอลลูนแจ้งเตือน</div>
+        <div class="row" style="padding-left:22px;gap:16px"><span class="cb off">แก้อัตโนมัติ</span><span class="cb off">ผู้ใช้แก้</span><span class="cb">คำใหม่</span></div>
+      </fieldset>
+      <fieldset><legend>อื่น ๆ</legend>
+        <div class="row">สลับภาษาข้อความที่กำลังป้อน<span class="key">Shift + Backspace</span></div>
+        <div class="row">สลับภาษาข้อความที่เลือก<span class="key">Shift + Caps Lock</span></div>
+        <div class="row">ภาษาที่ใช้แสดงผล<span class="key">ไทย ▾</span></div>
+        <div class="row cb off">เริ่มพร้อม Windows</div>
+        <div class="row cb off">รันแบบ Administrator</div>
+      </fieldset>
+    </div>
+    <div class="btns"><div class="pri">ตกลง</div><div>ยกเลิก</div><div>นำไปใช้</div></div>
+  </div>
+  <div class="menu">
+    <div class="mi hover"><i>✓</i>เปิดใช้งาน</div>
+    <div class="mi"><i>✓</i>แปลงอัตโนมัติ</div>
+    <div class="mi"><i>✓</i>แปลงระหว่างพิมพ์</div>
+    <hr>
+    <div class="mi"><i></i>สลับคำล่าสุด<small>Shift+Backspace</small></div>
+    <div class="mi"><i></i>สลับข้อความที่เลือก<small>Shift+CapsLock</small></div>
+    <hr>
+    <div class="mi"><i></i><b>ตั้งค่า…</b></div>
+    <div class="mi"><i></i>ออก</div>
+  </div>
+</section>
+
+<h2>แนวทาง C · สีตามไอคอน</h2>
+<section>
+  <div class="win c">
+    <header>
+      <div class="bar" style="padding:0 0 10px"><span>ตั้งค่า CorrectLang</span><span>✕</span></div>
+      <div class="top"><span class="logo"><b>ก</b><b>A</b></span><div><h3>CorrectLang</h3>กำลังทำงาน</div><i class="sw"></i></div>
+    </header>
+    <div class="chips"><div class="on">ทั่วไป</div><div>แจ้งเตือน</div><div>คำที่จำไว้</div><div>ยกเว้น</div></div>
+    <main>
+      <div class="keys"><div>คำล่าสุด<b>Shift + Backspace</b></div><div>ข้อความที่เลือก<b>Shift + Caps Lock</b></div></div>
+      <div class="line">แปลงอัตโนมัติ<i class="sw"></i></div>
+      <div class="line">แปลงระหว่างพิมพ์<i class="sw"></i></div>
+      <div class="line">เรียนรู้คำใหม่<i class="sw"></i></div>
+      <div class="line">เริ่มพร้อม Windows<i class="sw off"></i></div>
+      <div class="line">รันแบบ Administrator<i class="sw off"></i></div>
+      <div class="line">ภาษาที่ใช้แสดงผล<span class="key">ไทย ▾</span></div>
+    </main>
+  </div>
+  <div class="menu mc">
+    <div class="head"><span class="logo"><b>ก</b><b>A</b></span><div><b>CorrectLang</b><br>กำลังทำงาน</div></div>
+    <div class="mi hover">เปิดใช้งาน<i class="sw"></i></div>
+    <div class="mi">แปลงอัตโนมัติ<i class="sw"></i></div>
+    <div class="mi">แปลงระหว่างพิมพ์<i class="sw"></i></div>
+    <hr>
+    <div class="mi">⚙&ensp;ตั้งค่า…</div>
+    <div class="mi">⏻&ensp;ออก</div>
+  </div>
+</section>
+</body>
+</html>
