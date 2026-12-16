@@ -12,7 +12,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <UseWPF>true</UseWPF> <!-- ใช้ UI Automation ตรวจช่องรหัสผ่าน -->
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
