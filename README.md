@@ -5,6 +5,22 @@
 
 *A Windows tray app that fixes text typed with the wrong keyboard layout (Thai Kedmanee and US QWERTY).*
 
+**[ดาวน์โหลดรุ่นล่าสุด](https://github.com/Krungsri/CorrectLang/releases/latest)**
+
+## ภาพหน้าจอ
+
+| ตั้งค่าทั่วไป | ปุ่มลัด |
+|---|---|
+| ![หน้าตั้งค่าทั่วไป](docs/screenshots/settings-general.png) | ![หน้าตั้งค่าปุ่มลัด](docs/screenshots/settings-shortcuts.png) |
+
+| คำที่จำไว้และคำยกเว้น | เมนูคลิกขวา |
+|---|---|
+| <img src="docs/screenshots/settings-words.png" width="500" alt="หน้าคำที่จำไว้และคำยกเว้น"> | <img src="docs/screenshots/tray-menu.png" width="200" alt="เมนูคลิกขวาที่ถาดระบบ"> |
+
+การแจ้งเตือนเมื่อจำคำใหม่
+
+<img src="docs/screenshots/new-word-toast.png" width="340" alt="การแจ้งเตือนจำคำใหม่">
+
 ## ความสามารถ
 
 - แปลงอัตโนมัติระหว่างพิมพ์หรือเมื่อกด Space/Enter แล้วสลับภาษาของ Windows ให้
