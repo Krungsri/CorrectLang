@@ -135,12 +135,12 @@ internal static class TrayMenu
         {
             var inset = Scaled(e.Item, 10);
             var text = e.TextRectangle;
-            text.Offset(inset, 0);
+            // ตัวอักษรไทยดูชิดบนกว่ากึ่งกลางของบรรทัด จึงเลื่อนลงให้ตัวพยัญชนะอยู่กลางรายการ
+            text.Offset(inset, Scaled(e.Item, 2));
             TextRenderer.DrawText(e.Graphics, e.Text, e.TextFont, text, Ink, e.TextFormat);
             if (e.Item.Tag is not string glyph) return;
             using var icons = new Font("Segoe MDL2 Assets", e.TextFont!.SizeInPoints);
-            // ยกขึ้นเล็กน้อยให้กึ่งกลางตรงกับตัวอักษรไทย
-            var area = new Rectangle(inset, -Scaled(e.Item, 2), e.TextRectangle.Left - 2, e.Item.Height);
+            var area = new Rectangle(inset, 0, e.TextRectangle.Left - 2, e.Item.Height);
             TextRenderer.DrawText(e.Graphics, glyph, icons, area, Ink,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         }
@@ -148,7 +148,7 @@ internal static class TrayMenu
         protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
         {
             var area = e.ImageRectangle;
-            area.Offset(Scaled(e.Item, 10), 0);
+            area.Offset(Scaled(e.Item, 10), Scaled(e.Item, 1));
             TextRenderer.DrawText(e.Graphics, "✓", e.Item.Font, area, Ink,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         }
